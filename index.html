@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DARK Team — TeamSpeak Banner</title>
+  <style>
+    body { margin:0; font-family:sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; background-color: #141418; color: #fff; }
+    .banner { width:1024px; height:256px; background:#141418; border-radius:20px; padding:20px; box-shadow:0 10px 40px rgba(0,0,0,0.45); display:flex; flex-direction:column; justify-content:space-between; }
+    .header { text-align:center; }
+    .title { font-size:40px; font-weight:800; text-transform:uppercase;  letter-spacing: 10px; }
+    .subtitle { font-size:25px; color:#aaa;  letter-spacing: 5px; }
+    .ip { font-size:30px; background:rgba(255,255,255,0.03); padding:4px 10px; border-radius:10px; font-weight:700; margin-top:6px; width: 400px;margin-right: 300px;  letter-spacing: 5px;}
+    .row { display:flex; justify-content:space-around; align-items:center; font-size:22px; margin-top:12px; gap:20px; }
+    .icon-text { display:flex; align-items:center; gap:8px;margin-bottom: 40px;font-size: 40px; }
+    .icon { width:35px; height:35px; fill:#fff; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <div class="header">
+      <div class="title">DARK Team</div>
+      <div class="subtitle">Development</div>
+      <div class="ip">IP: darkts.tssg.ir</div>
+    </div>
+    <div class="row">
+      <div class="icon-text">
+        <!-- ساعت -->
+        <svg class="icon" viewBox="0 0 512 512"><path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 448c-110.3 0-200-89.7-200-200S145.7 56 256 56s200 89.7 200 200-89.7 200-200 200zm10-330h-40v120l100 60 20-30-80-50V126z"/></svg>
+        <span id="clock">--:--:--</span>
+      </div>
+
+      <div class="icon-text">
+        <!-- تاریخ -->
+        <svg class="icon" viewBox="0 0 448 512"><path d="M0 464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V160H0v304zm400-368h-48V48c0-8.8-7.2-16-16-16s-16 7.2-16 16v48H144V48c0-8.8-7.2-16-16-16s-16 7.2-16 16v48H64c-35.3 0-64 28.7-64 64v48h448v-48c0-35.3-28.7-64-64-64z"/></svg>
+        <span id="date">--/--/----</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+   async function fetchServerStatus() {
+}
+    function updateDateTime() {
+      const now = new Date();
+      const time = now.toLocaleTimeString('fa-IR');
+      const date = now.toLocaleDateString('fa-IR');
+      document.getElementById('clock').textContent = time;
+      document.getElementById('date').textContent = date;
+    }
+
+    fetchServerStatus();
+    setInterval(fetchServerStatus, 60000); // بروزرسانی وضعیت سرور هر 60 ثانیه
+    updateDateTime();
+    setInterval(updateDateTime, 1000); // بروزرسانی ساعت و تاریخ هر 1 ثانیه
+  </script>
+</body>
+</html>
